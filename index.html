@@ -4,51 +4,100 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUEUR — Glow in your own light</title>
+  <meta name="description" content="肌に光を重ねるように、毎日の気分を少しだけ甘くする。K-beautyの透明感とY2Kのきらめきをまとった、今のためのワードローブ「LUEUR」。架空のブランドのデザイン習作です。">
+  <meta name="theme-color" content="#FAF7FF">
+  <link rel="canonical" href="https://design.apparel-trend.riumu.net/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F3EEF8'/%3E%3Cpath d='M7 28V14a9 9 0 0 1 18 0v14z' fill='%237B5EA7'/%3E%3Cpath d='M16 9q.6 4.9 5.5 5.5-4.9.6-5.5 5.5-.6-4.9-5.5-5.5 4.9-.6 5.5-5.5z' fill='%23F6E3B4'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LUEUR — Glow in your own light">
+  <meta property="og:description" content="肌に光を重ねるように、毎日の気分を少しだけ甘くする。K-beautyの透明感とY2Kのきらめきをまとった、今のためのワードローブ。">
+  <meta property="og:url" content="https://design.apparel-trend.riumu.net/">
+  <meta property="og:image" content="https://design.apparel-trend.riumu.net/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ラベンダーの淡い地に、LUEURの文字と、丸い窓の形に切り取ったモデルの写真">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <!-- 字体の返事を待たずに画面を出す。届いたら差し替わる -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;700&family=Noto+Serif+JP:wght@600&family=Noto+Sans+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;700&family=Noto+Serif+JP:wght@600&family=Noto+Sans+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;700&family=Noto+Serif+JP:wght@600&family=Noto+Sans+JP:wght@400;700&display=swap"></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* 引っぱり具合。数として動かすために型を決めておく */
+    @property --px { syntax: "<number>"; inherits: false; initial-value: 0; }
+    @property --py { syntax: "<number>"; inherits: false; initial-value: 0; }
+    @property --pull { syntax: "<number>"; inherits: false; initial-value: 0; }
     :root {
       --bg: #FAF7FF;
       --bg-sub: #F3EEF8;
       --bg-card: #FFFFFF;
       --fg: #1A1520;
-      --fg-muted: #9B8FA8;
+      --fg-muted: #655973;
       --border: #E8E0F0;
       --accent: #E8C4D4;
-      --accent-gold: #C9A84C;
-      --accent-deep: #7B5EA7;
+      --accent-gold: #C9A84C;   /* 線と飾りの金 */
+      --gold-ink: #7D6626;      /* 文字の金 */
+      --accent-deep: #7B5EA7;   /* 大きな文字の紫 */
+      --purple-ink: #604884;    /* 小さな文字の紫 */
       --font-display: 'Cormorant Garamond', 'Noto Serif JP', serif;
       --font-body: 'Nunito', 'Noto Sans JP', sans-serif;
       --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --head: 64px;             /* 頭の帯の高さ */
+      --gutter: max(clamp(1.2rem, 4vw, 4rem), calc((100vw - 1440px) / 2));
+      --gap-y: 4rem;            /* 節の間隔 */
     }
     html {
-      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--head) + 8px);
+      word-break: normal;
       line-break: strict;
-      overflow-wrap: anywhere;
-      text-rendering: optimizeLegibility;
+      overflow-wrap: break-word;
+      -webkit-text-size-adjust: 100%;
       -webkit-font-smoothing: antialiased;
     }
-    [id] { scroll-margin-top: 5rem; }
+    p { word-break: keep-all; overflow-wrap: anywhere; }   /* 折れるのは句読点と <wbr> の所だけ */
     body {
       background: var(--bg);
       color: var(--fg);
       font-family: var(--font-body);
-      line-height: 1.6;
-      overflow-x: hidden;
+      line-height: 1.7;
     }
     body::after {
       content: "";
       position: fixed;
-      inset: -30%;
+      inset: 0;
       pointer-events: none;
       z-index: 1000;
       opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 420 420' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 420 420' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 420px;
     }
     a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .ph { display: inline-block; }
+    :focus-visible { outline: 2px solid var(--purple-ink); outline-offset: 3px; }
+    .skip {
+      position: fixed;
+      top: 8px;
+      left: var(--gutter);
+      z-index: 3000;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 1.3rem;
+      border-radius: 999px;
+      background: var(--purple-ink);
+      color: #fff;
+      font-size: .875rem;
+      font-weight: 700;
+      translate: 0 -72px;
+      transition: translate .2s var(--ease);
+    }
+    .skip:focus-visible { translate: 0 0; }
+
+    /* 入りの画面。写真も字体も JS も待たず、1 秒で自分から消える */
     .loader {
       position: fixed;
       inset: 0;
@@ -58,14 +107,18 @@
       gap: 1.4rem;
       align-content: center;
       background: var(--bg);
-      transition: opacity .55s var(--ease), visibility .55s;
+      pointer-events: none;
+      animation: loader-out .35s var(--ease) .65s both;
     }
-    .loader.gone { opacity: 0; visibility: hidden; pointer-events: none; }
     .loader-logo {
       font-family: var(--font-display);
       font-size: clamp(3.5rem, 12vw, 8rem);
+      font-weight: 500;
+      line-height: 1.6;
       letter-spacing: .18em;
+      text-indent: .18em;
       color: var(--accent-deep);
+      animation: logo-in .4s var(--ease) .1s both;
     }
     .loader-bar { width: 136px; height: 2px; background: var(--border); overflow: hidden; }
     .loader-bar::after {
@@ -73,216 +126,299 @@
       display: block;
       height: 100%;
       background: linear-gradient(90deg, var(--accent), var(--accent-gold));
-      animation: fill 1.1s var(--ease) both;
+      transform-origin: left;
+      animation: fill .6s var(--ease) both;
     }
-    @keyframes fill { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
-    nav {
+    @keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+    @keyframes logo-in { from { opacity: 0; } }
+    @keyframes fill { from { transform: scaleX(0); } }
+
+    /* ボタン。標準 16px・小 14px、高さ 48px、太さ 700、角丸は 1 種類 */
+    .button, .menu-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 999px;
+      color: var(--purple-ink);
+      font-family: var(--font-body);
+      font-size: .875rem;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: translate .25s var(--ease), scale .25s var(--ease), background-color .25s, box-shadow .25s;
+    }
+    .button {
+      padding: 0 1.5rem;
+      border: 1px solid var(--accent-gold);
+      background: rgba(255,255,255,.6);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .button:active, .menu-btn:active { scale: .97; transition-duration: .06s; }
+
+    /* 主ボタン。引っぱると伸び、離すとぷるんと戻る（手本：UI Moments「Jelly Cube」） */
+    .jelly {
+      --a: 0rad;
+      padding: 0 2rem;
+      background: linear-gradient(115deg, #FDEFF5, #F3DFEC 45%, #E6DAF6);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -7px 12px rgba(123,94,167,.12), 0 12px 26px rgba(123,94,167,.18);
+      font-size: 1rem;
+      letter-spacing: .08em;
+      touch-action: pan-y pinch-zoom;
+      -webkit-user-select: none;
+      user-select: none;
+      transform: translate(calc(var(--px) * 1px), calc(var(--py) * 1px)) rotate(var(--a)) scale(calc(1 + var(--pull) * .008), calc(1 - var(--pull) * .005)) rotate(calc(var(--a) * -1));
+      transition-property: translate, scale, box-shadow, --px, --py, --pull;
+      transition-duration: .25s, .25s, .25s, .6s, .6s, .6s;
+      transition-timing-function: var(--ease), var(--ease), var(--ease), var(--wobble), var(--wobble), var(--wobble);
+      --wobble: linear(0, .173, .545, .921, 1.179, 1.281, 1.254, 1.156, 1.046, .962, .923, .923, .948, .98, 1.006, 1.02, 1.023, 1.017, 1.008, 1);
+    }
+    .jelly.held { transition-duration: .25s, .25s, .25s, .06s, .06s, .06s; transition-timing-function: var(--ease); }
+    .jelly:active { scale: .96; transition-duration: .06s; }
+    .jelly::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 1.1rem;
+      width: 72px;
+      height: 14px;
+      background: radial-gradient(closest-side, #fff, rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    /* 頭の帯 */
+    .site-head {
       position: fixed;
       inset: 0 0 auto;
       z-index: 800;
-      min-height: 74px;
-      padding: 1.1rem clamp(1rem, 4vw, 3rem);
+      height: var(--head);
+      padding-inline: var(--gutter);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: background .35s, border-color .35s, backdrop-filter .35s;
+      border-bottom: 1px solid transparent;
+      transition: background-color .3s, border-color .3s;
     }
-    nav.scrolled {
-      background: rgba(250,247,255,.82);
-      border-bottom: 1px solid var(--border);
+    .site-head.scrolled {
+      background: rgba(250,247,255,.88);
+      border-color: var(--border);
       backdrop-filter: blur(16px);
     }
     .nav-logo {
       position: absolute;
       left: 50%;
-      transform: translateX(-50%);
+      translate: -50% 0;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding-inline: .5rem calc(.5rem - .18em);
       font-family: var(--font-display);
-      font-size: 1.65rem;
+      font-size: clamp(1.25rem, 7vw, 1.65rem);
       font-weight: 700;
+      line-height: 1;
       letter-spacing: .18em;
       color: var(--accent-deep);
+      transition: scale .2s var(--ease), color .2s;
     }
-    .nav-side { display: flex; gap: clamp(1rem, 3vw, 2.3rem); }
-    .nav-side a {
-      font-size: .72rem;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: var(--fg-muted);
-      font-weight: 700;
+    .nav-logo:active { scale: .97; }
+    .menu-btn { gap: .5rem; padding: 0 .5rem 0 0; border: 0; background: none; }
+    .menu-btn svg, .cat-label svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+    .menu-btn svg { width: 20px; height: 20px; }
+    .menu-btn path { transform-box: fill-box; transform-origin: center; transition: transform .3s var(--ease); }
+    .site-nav:has(:popover-open) .menu-btn path:first-child { transform: translateY(3px) rotate(45deg); }
+    .site-nav:has(:popover-open) .menu-btn path:last-child { transform: translateY(-3px) rotate(-45deg); }
+    .cart { font-size: .8125rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-muted); }
+
+    /* スマホのメニュー。丸い窓の形の面と、その後ろににじむ光 */
+    @media (max-width: 760px) {
+      #site-menu {
+        position: fixed;
+        inset: auto;
+        top: calc(var(--head) + 6px);
+        left: calc(50% - 132px);
+        width: 264px;
+        padding: 3.2rem 0 1.6rem;
+        border: 0;
+        background: none;
+        color: var(--purple-ink);
+        overflow: visible;
+        opacity: 0;
+        transition: opacity .25s var(--ease), display .25s, overlay .25s;
+        transition-behavior: allow-discrete;
+      }
+      #site-menu::before, #site-menu::after { content: ""; position: absolute; pointer-events: none; }
+      #site-menu::before {
+        z-index: -2;
+        inset: 0 -110px -190px;
+        background: radial-gradient(closest-side, #FFF9EC, rgba(251,226,238,.95) 40%, rgba(232,220,248,.6) 68%, transparent);
+        opacity: 0;
+        scale: .3;
+        transform-origin: 22% 0;
+        transition: opacity .35s var(--ease), scale .35s var(--ease);
+      }
+      #site-menu::after {
+        z-index: -1;
+        inset: 0;
+        border: 1px solid rgba(201,168,76,.6);
+        border-radius: 132px 132px 6px 6px;
+        background: #fff;
+        box-shadow: 0 0 36px rgba(251,226,238,.9), 0 24px 60px rgba(123,94,167,.16);
+      }
+      #site-menu::backdrop {
+        background: linear-gradient(transparent var(--head), rgba(250,247,255,.74) var(--head));
+        opacity: 0;
+        transition: opacity .3s, display .3s, overlay .3s;
+        transition-behavior: allow-discrete;
+      }
+      #site-menu:popover-open, #site-menu:popover-open::backdrop { opacity: 1; }
+      #site-menu:popover-open::before { opacity: 1; scale: 1; }
+      #site-menu li { transition: opacity .3s var(--ease), translate .3s var(--ease); transition-delay: .06s; }
+      #site-menu li:nth-child(2) { transition-delay: .11s; }
+      #site-menu li:nth-child(3) { transition-delay: .16s; }
+      #site-menu a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 170px;
+        min-height: 56px;
+        margin-inline: auto;
+        font-family: var(--font-display);
+        font-size: 1.9rem;
+        font-weight: 600;
+        line-height: 1;
+        transition: scale .2s var(--ease);
+      }
+      #site-menu a:active { scale: .96; }
+      @starting-style {
+        #site-menu:popover-open, #site-menu:popover-open::backdrop { opacity: 0; }
+        #site-menu:popover-open::before { opacity: 0; scale: .3; }
+        #site-menu:popover-open li { opacity: 0; translate: 0 10px; }
+      }
     }
+
+    /* 最初の画面 */
     .hero {
-      min-height: 100svh;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
-      gap: clamp(1.2rem, 5vw, 5rem);
-      align-items: end;
-      padding: 7rem clamp(1.2rem, 4vw, 4rem) 4rem;
       position: relative;
+      isolation: isolate;
+      display: grid;
+      gap: 1.25rem;
+      padding: calc(var(--head) + 1.7rem) var(--gutter) 0;
     }
     .hero::before {
       content: "";
       position: absolute;
+      z-index: -1;
+      top: 8%;
+      right: 4%;
       width: 44vw;
       height: 44vw;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(232,196,212,.55), transparent 68%);
-      top: 8%;
-      right: 4%;
       pointer-events: none;
     }
-    .hero-copy { position: relative; z-index: 1; padding-bottom: 4vh; }
-    .eyebrow {
-      color: var(--accent-gold);
-      font-size: .75rem;
-      letter-spacing: .28em;
-      text-transform: uppercase;
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow, .section-kicker {
+      color: var(--gold-ink);
+      font-size: .8125rem;
       font-weight: 700;
-      margin-bottom: 1rem;
+      line-height: 1.5;
+      letter-spacing: .22em;
+      text-transform: uppercase;
     }
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(5rem, 11vw, 10rem);
-      font-weight: 600;
-      line-height: .78;
-      letter-spacing: 0;
-      color: var(--fg);
-      white-space: nowrap;
-    }
+    h1, h2 { font-family: var(--font-display); font-weight: 600; }
+    h1 { margin-top: .6rem; font-size: clamp(4.4rem, 20vw, 9rem); line-height: .8; }
     .tagline {
-      margin-top: 1.2rem;
+      margin-top: .9rem;
       font-family: var(--font-display);
-      font-size: clamp(1.45rem, 3vw, 2.4rem);
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-weight: 500;
+      line-height: 1.25;
       color: var(--accent-deep);
     }
-    .hero-text { max-width: 34rem; margin: 1.4rem 0 2rem; color: var(--fg-muted); }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      min-height: 46px;
-      padding: .8rem 1.4rem;
-      border: 1px solid var(--accent-gold);
-      border-radius: 999px;
-      background: rgba(255,255,255,.42);
-      color: var(--accent-deep);
-      font-size: .74rem;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: transform .35s var(--ease), background .35s;
-    }
-    .button:hover { transform: translateY(-2px); background: #fff; }
-    .hero-photo {
-      position: relative;
-      aspect-ratio: 4/5;
+    .hero-text { max-width: 36rem; margin: .8rem 0 1.2rem; font-size: clamp(.9375rem, 4.2vw, 1rem); color: var(--fg-muted); }
+    .hero-photo { position: relative; order: -1; }
+    .window {
+      aspect-ratio: 1.03;
       overflow: hidden;
       border-radius: 50% 50% 6px 6px;
+      background: var(--border);
       box-shadow: 0 32px 70px rgba(123,94,167,.16);
     }
-    .hero-photo::before {
-      content: "mirror / ribbon / gloss";
-      position: absolute;
-      top: 1rem;
+    .window img { object-position: 50% 15%; filter: saturate(.8) brightness(1.05); scale: 1.04; }
+    .ribbon, .photo-note { position: absolute; z-index: 2; font-size: .75rem; text-transform: uppercase; }
+    .ribbon {
+      top: 0;
       left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
-      padding: .45rem .7rem;
-      background: rgba(255,255,255,.72);
-      border: 1px solid rgba(201,168,76,.38);
-      color: var(--accent-deep);
+      translate: -50% -50%;
+      padding: .4rem .95rem;
+      border: 1px solid rgba(201,168,76,.6);
       border-radius: 999px;
-      font-size: .66rem;
-      letter-spacing: .13em;
-      text-transform: uppercase;
+      background: #fff;
+      color: var(--purple-ink);
       font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: .13em;
       white-space: nowrap;
-      backdrop-filter: blur(14px);
+    }
+    .photo-note {
+      top: 27%;
+      right: 1.4rem;
+      writing-mode: vertical-rl;
+      line-height: 1;
+      letter-spacing: .14em;
+      color: #fff;
+      text-shadow: 0 1px 12px rgba(26,21,32,.35);
     }
     .hero-photo::after {
       content: "LUEUR";
+      content: "LUEUR" / "";
       position: absolute;
       right: 1rem;
       bottom: 1rem;
       z-index: 2;
       font-family: var(--font-display);
-      font-size: clamp(2.7rem, 6vw, 5.4rem);
+      font-size: clamp(2.1rem, 6vw, 5.4rem);
+      font-weight: 500;
       line-height: .8;
       color: rgba(255,255,255,.72);
       text-shadow: 0 1px 18px rgba(26,21,32,.18);
     }
-    .hero-photo img { filter: saturate(.8) brightness(1.05); transform: scale(1.04); }
-    .photo-note {
-      position: absolute;
-      right: .9rem;
-      top: 28%;
-      z-index: 2;
-      writing-mode: vertical-rl;
-      color: #fff;
-      font-size: .68rem;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      text-shadow: 0 1px 12px rgba(26,21,32,.35);
-    }
-    .section { padding: clamp(4.5rem, 9vw, 8rem) clamp(1.2rem, 4vw, 4rem); }
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-    }
-    .section-kicker {
-      color: var(--accent-gold);
-      font-size: .72rem;
-      letter-spacing: .26em;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: .4rem;
-    }
-    h2 {
-      font-family: var(--font-display);
-      font-size: clamp(2.6rem, 7vw, 5.8rem);
-      line-height: .92;
-      font-weight: 600;
-    }
+
+    /* 節 */
+    .section { padding: var(--gap-y) var(--gutter); }
+    .section-head { display: grid; justify-items: start; gap: 1.5rem; margin-bottom: 2rem; }
+    h2 { margin-top: .4rem; font-size: clamp(2.6rem, 7vw, 5.8rem); line-height: .95; }
+
+    /* 新着 */
     .arrivals-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.6rem .9rem;
       align-items: start;
     }
-    .product:nth-child(1) { grid-column: 1 / 4; }
-    .product:nth-child(2) { grid-column: 4 / 8; margin-top: 4rem; }
-    .product:nth-child(3) { grid-column: 8 / 11; }
-    .product:nth-child(4) { grid-column: 3 / 7; margin-top: 2rem; }
-    .product-img {
-      position: relative;
-      aspect-ratio: 3/4;
-      overflow: hidden;
-      background: var(--bg-card);
-    }
+    .product { scroll-margin-top: 2.4rem; }
+    .product-img { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--bg-sub); }
     .product-img::after {
       content: "";
       position: absolute;
       inset: 0;
       background: rgba(232,196,212,.36);
       opacity: 0;
-      transition: opacity .45s var(--ease);
+      transition: opacity .35s var(--ease);
     }
-    .product:hover img { transform: scale(1.06); }
-    .product:hover .product-img::after { opacity: 1; }
-    .product img { transition: transform .8s var(--ease); filter: saturate(.86) brightness(1.04); }
-    .product-info {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-top: .9rem;
-      font-size: .86rem;
-    }
-    .product-name { font-weight: 700; white-space: nowrap; }
+    .product img { transition: scale .6s var(--ease); filter: saturate(.86) brightness(1.04); }
+    .product:target .product-img::after { animation: glow 1.4s var(--ease); }
+    @keyframes glow { from { opacity: 1; background-color: #FBE2EE; } }
+    .product-info { display: flex; flex-direction: column; padding-top: .8rem; font-size: .875rem; line-height: 1.6; }
+    .product-name { font-size: inherit; font-weight: 700; line-height: inherit; }
     .price { color: var(--fg-muted); white-space: nowrap; }
+
+    /* 流れる文字 */
     .marquee {
-      overflow: hidden;
+      overflow: clip;
       padding: 1rem 0;
       border-block: 1px solid var(--border);
       background: rgba(255,255,255,.42);
@@ -298,157 +434,302 @@
       padding-right: 2rem;
       font-family: var(--font-display);
       font-size: clamp(1.9rem, 5vw, 4rem);
+      font-weight: 500;
+      line-height: 1.6;
       color: var(--accent-deep);
     }
     @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ブランドの話 */
     .story {
       display: grid;
-      grid-template-columns: minmax(260px, .85fr) 1fr;
-      gap: clamp(2rem, 6vw, 5rem);
+      gap: 1.8rem;
       align-items: center;
-      background: #fff;
+      background: var(--bg-card);
       border-block: 1px solid var(--border);
     }
-    .story-photo { aspect-ratio: 4/5; overflow: hidden; }
-    .story-photo img { filter: saturate(.76) brightness(1.08); }
-    .story-copy { border-left: 2px solid var(--accent-gold); padding-left: clamp(1.2rem, 3vw, 2.5rem); }
-    .story-copy p { margin-top: 1.1rem; color: #5d5068; max-width: 44rem; }
-    .categories {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+    .story-photo { aspect-ratio: 4/5; overflow: hidden; background: var(--bg-sub); }
+    .story-photo img { filter: saturate(.86) brightness(1.04); }
+    .story-copy::before {
+      content: "";
+      display: block;
+      width: 4.5rem;
+      height: 2px;
+      margin-bottom: 1.3rem;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent));
     }
-    .cat {
-      position: relative;
-      aspect-ratio: 4/5;
-      overflow: hidden;
-    }
-    .cat img { filter: saturate(.82) brightness(.96); transition: transform .9s var(--ease); }
-    .cat:hover img { transform: scale(1.05); }
+    .story-copy h2 { font-size: clamp(2.1rem, 4.6vw, 4.2rem); line-height: 1.25; }
+    .story-text { margin-top: 1.1rem; max-width: 44rem; line-height: 1.85; color: var(--fg-muted); }
+
+    /* 分類 */
+    .categories { display: grid; gap: 1rem; }
+    .cat { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--bg-sub); transition: scale .2s var(--ease); }
+    .cat:active { scale: .985; transition-duration: .06s; }
+    .cat img { object-position: 50% var(--y, 50%); filter: saturate(.86) brightness(1.02); transition: scale .35s var(--ease); }
     .cat-label {
       position: absolute;
       inset: auto 1rem 1rem;
-      padding: 1rem;
-      background: rgba(255,255,255,.72);
-      backdrop-filter: blur(14px);
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      color: var(--accent-deep);
+      justify-content: space-between;
+      min-height: 56px;
+      padding: 0 1rem;
+      background: rgba(255,255,255,.92);
+      color: var(--purple-ink);
       font-weight: 700;
       letter-spacing: .14em;
       text-transform: uppercase;
     }
+    .cat-label svg { width: 18px; height: 18px; transition: rotate .3s var(--ease); }
+
     footer {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 2rem;
-      padding: 4rem clamp(1.2rem, 4vw, 4rem);
+      gap: 2.4rem;
+      padding: var(--gap-y) var(--gutter);
       background: var(--bg-sub);
       border-top: 1px solid var(--border);
     }
     .footer-logo {
       font-family: var(--font-display);
       font-size: 3.2rem;
+      font-weight: 500;
+      line-height: 1.4;
       color: var(--accent-deep);
       letter-spacing: .16em;
     }
-    .newsletter { display: flex; border-bottom: 1px solid var(--accent-gold); align-self: end; }
+    .newsletter label { font-size: .875rem; font-weight: 700; color: var(--purple-ink); }
+    .newsletter-row { display: flex; align-items: center; gap: .9rem; margin-top: .4rem; }
     .newsletter input {
-      width: 100%;
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
       border: 0;
+      border-bottom: 1px solid var(--accent-gold);
+      border-radius: 0;
       background: transparent;
-      padding: .9rem 0;
       font: inherit;
       color: var(--fg);
-      outline: 0;
     }
-    .newsletter button {
-      border: 0;
-      background: transparent;
-      color: var(--accent-deep);
-      font-weight: 700;
-      white-space: nowrap;
-      letter-spacing: .12em;
-      cursor: pointer;
+    .newsletter input::placeholder { color: var(--fg-muted); opacity: 1; }
+    .form-note { min-height: 1.7em; margin-top: .8rem; font-size: .875rem; color: var(--purple-ink); }
+
+    /* 現れる演出。JS が動いたときだけ隠してから出す */
+    .js .reveal { opacity: 0; translate: 0 22px; transition: opacity .7s var(--ease), translate .7s var(--ease); }
+    .js .reveal.in { opacity: 1; translate: 0 0; }
+    .js .d1 { transition-delay: .08s; }
+    .js .d2 { transition-delay: .16s; }
+    .js .d3 { transition-delay: .24s; }
+
+    @media (hover: hover) {
+      .button:hover { translate: 0 -2px; background-color: #fff; box-shadow: 0 10px 24px rgba(123,94,167,.16); }
+      .jelly:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -7px 12px rgba(123,94,167,.12), 0 16px 32px rgba(123,94,167,.26); }
+      .nav-logo:hover { color: var(--purple-ink); }
+      .product:hover img { scale: 1.06; }
+      .product:hover .product-img::after { opacity: 1; }
+      .cat:hover img { scale: 1.05; }
+      .cat:hover svg { rotate: 90deg; }
     }
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-    .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; }
+
+    @media (min-width: 761px) {
+      :root { --head: 74px; --gap-y: 7rem; }
+      .menu-btn { display: none; }
+      .site-nav { flex: 1; }
+      #site-menu {
+        position: static;
+        display: flex;
+        gap: clamp(1rem, 2.6vw, 2.3rem);
+        width: auto;
+        height: auto;
+        border: 0;
+        background: none;
+        color: var(--fg-muted);
+        overflow: visible;
+      }
+      #site-menu li:last-child { margin-left: auto; }
+      #site-menu a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        font-size: .8125rem;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        background: linear-gradient(var(--accent-gold), var(--accent-gold)) 0 calc(100% - 12px) / 0 1px no-repeat;
+        transition: background-size .3s var(--ease), color .2s, scale .2s var(--ease);
+      }
+      #site-menu a:is(:hover, :focus-visible) { color: var(--purple-ink); background-size: calc(100% - .14em) 1px; }
+      #site-menu a:active { scale: .97; }
+      .cart { margin-left: clamp(1rem, 2.6vw, 2.3rem); }
+
+      .hero {
+        min-height: min(100svh, 90vw);   /* 縦長の画面で上が大きく空かないように */
+        grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+        gap: clamp(1.2rem, 5vw, 5rem);
+        align-items: end;
+        padding-block: calc(var(--head) + 2.5rem) 4rem;
+      }
+      .hero-copy { padding-bottom: 4vh; }
+      .hero-text { margin: 1.3rem 0 2rem; }
+      .tagline { margin-top: 1.2rem; }
+      h1 { margin-top: 1rem; font-size: clamp(5rem, 11vw, 10rem); }
+      /* 背の低い窓でも、写真と主ボタンが最初の画面に入るように幅を決める */
+      .hero-photo { order: 0; justify-self: end; width: min(100%, max(300px, calc((100svh - var(--head) - 6.5rem) * .8))); }
+      .window { aspect-ratio: 4/5; }
+      .window img { object-position: 50% 50%; }
+      .photo-note { top: 42%; right: .9rem; letter-spacing: .22em; }
+
+      .section-head { grid-template-columns: 1fr auto; align-items: end; margin-bottom: 2.5rem; }
+      .arrivals-grid { grid-template: auto 1fr / repeat(12, minmax(0, 1fr)); gap: 1rem; }
+      .product:nth-child(1) { grid-area: 1 / 1 / 2 / 4; }
+      .product:nth-child(2) { grid-area: 1 / 4 / 3 / 8; margin-top: 4rem; }
+      .product:nth-child(3) { grid-area: 1 / 8 / 2 / 11; }
+      .product:nth-child(4) { grid-area: 2 / 9 / 3 / 13; margin-top: 2.5rem; }
+      .story { grid-template-columns: minmax(260px, .85fr) 1fr; gap: clamp(2rem, 6vw, 5rem); }
+      .categories { grid-template-columns: 1fr 1fr; }
+      .cat { aspect-ratio: 4/5; }
+      .cat img { object-position: 50% 50%; }
+      footer { grid-template-columns: 1.2fr 1fr; align-items: end; padding-block: 4rem; }
+    }
+    @media (min-width: 1000px) {
+      .product-info { flex-direction: row; justify-content: space-between; gap: 1rem; }
+    }
     @media (max-width: 760px) {
-      .nav-side:first-child a:nth-child(n+2), .nav-side:last-child a:first-child { display: none; }
-      .hero { grid-template-columns: 1fr; padding-top: 6rem; }
-      h1 { font-size: clamp(5rem, 16vw, 14rem); }
-      .hero-photo { order: -1; min-height: 340px; }
-      .section-head { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
-      .arrivals-grid { grid-template-columns: repeat(2, 1fr); gap: .9rem; }
-      .product:nth-child(n) { grid-column: auto; margin-top: 0; }
-      .story, footer { grid-template-columns: 1fr; }
-      .categories { grid-template-columns: 1fr; }
-      .cat { aspect-ratio: 4/3; }
+      .hero-text > .ph { display: inline; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    @media print, (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; animation-duration: .01s !important; }
+      .loader { display: none; }
+      .marquee-track { animation: none; }
+      .js .reveal { opacity: 1; translate: 0 0; }
     }
   </style>
 </head>
-<body>
-  <div class="loader" id="loader"><div class="loader-logo">LUEUR</div><div class="loader-bar"></div></div>
-  <nav id="nav">
-    <div class="nav-side"><a href="#arrivals">New</a><a href="#story">Story</a></div>
-    <a href="#" class="nav-logo">LUEUR</a>
-    <div class="nav-side"><a href="#categories">Shop</a><a href="#">Cart 0</a></div>
-  </nav>
-  <main>
+<body id="top">
+  <a class="skip" href="#main">本文へ</a>
+  <div class="loader" aria-hidden="true"><div class="loader-logo">LUEUR</div><div class="loader-bar"></div></div>
+  <header class="site-head" id="head">
+    <a class="nav-logo" href="#top">LUEUR</a>
+    <nav class="site-nav" aria-label="ページ内">
+      <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h16"/><path d="M2 13h16"/></svg><span>メニュー</span></button>
+      <ul id="site-menu" popover="auto">
+        <li><a href="#arrivals">New</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#categories">Shop</a></li>
+      </ul>
+    </nav>
+    <span class="cart">Cart 0</span>
+  </header>
+  <main id="main">
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">SS 2026 Editorial</p>
         <h1>LUEUR</h1>
         <p class="tagline">Glow in your own light</p>
-        <p class="hero-text">肌に光を重ねるように、毎日の気分を少しだけ甘くする。K-beautyの透明感とY2Kのきらめきをまとった、今のためのワードローブ。</p>
-        <a href="#arrivals" class="button">Shop New Arrivals</a>
+        <p class="hero-text"><span class="ph">肌に<wbr>光を<wbr>重ねるように、毎日の<wbr>気分を<span class="ph">少しだけ</span><span class="ph">甘くする。</span></span><span class="ph">K-beautyの<wbr>透明感と<wbr>Y2Kのきらめきを<span class="ph">まとった、</span>今のための<span class="ph">ワードローブ。</span></span></p>
+        <a class="button jelly" href="#arrivals" draggable="false">Shop New Arrivals</a>
       </div>
-      <div class="hero-photo"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="LUEUR fictional fashion campaign visual"><span class="photo-note">soft self styling</span></div>
+      <div class="hero-photo">
+        <div class="window"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=75" srcset="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=480&q=75 480w, https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=75 1200w" sizes="(min-width: 761px) 42vw, 90vw" alt="青緑の空を背に、色ちがいのサングラスと一輪のデイジーを合わせ、赤いTシャツに黒いジャケットを羽織ったモデル" fetchpriority="high"></div>
+        <p class="ribbon" aria-hidden="true">mirror / ribbon / gloss</p>
+        <p class="photo-note" aria-hidden="true">soft self styling</p>
+      </div>
     </section>
     <section class="section" id="arrivals">
       <div class="section-head">
         <div><p class="section-kicker">New Arrivals</p><h2>Soft drops,<br>bright moods.</h2></div>
-        <a class="button" href="#">View All</a>
+        <a class="button" href="#categories">View All</a>
       </div>
       <div class="arrivals-grid">
-        <article class="product reveal"><div class="product-img"><img src="https://picsum.photos/seed/lueur1/600/800" alt="Pearl Ribbon Cardigan"></div><div class="product-info"><span class="product-name">Pearl Ribbon Cardigan</span><span class="price">¥9,800</span></div></article>
-        <article class="product reveal d1"><div class="product-img"><img src="https://picsum.photos/seed/lueur2/600/800" alt="Glossy Mini Skirt"></div><div class="product-info"><span class="product-name">Glossy Mini Skirt</span><span class="price">¥7,200</span></div></article>
-        <article class="product reveal d2"><div class="product-img"><img src="https://picsum.photos/seed/lueur3/600/800" alt="Cloud Sheer Blouse"></div><div class="product-info"><span class="product-name">Cloud Sheer Blouse</span><span class="price">¥8,400</span></div></article>
-        <article class="product reveal d3"><div class="product-img"><img src="https://picsum.photos/seed/lueur4/600/800" alt="Lavender Slip Dress"></div><div class="product-info"><span class="product-name">Lavender Slip Dress</span><span class="price">¥12,800</span></div></article>
+        <article class="product reveal" id="cardigan"><div class="product-img"><img src="https://images.unsplash.com/photo-1770219301094-3cf3488a1a76?auto=format&fit=crop&w=480&h=640&q=70" srcset="https://images.unsplash.com/photo-1770219301094-3cf3488a1a76?auto=format&fit=crop&w=320&h=427&q=70 320w, https://images.unsplash.com/photo-1770219301094-3cf3488a1a76?auto=format&fit=crop&w=480&h=640&q=70 480w, https://images.unsplash.com/photo-1770219301094-3cf3488a1a76?auto=format&fit=crop&w=800&h=1067&q=70 800w" sizes="(min-width: 761px) 23vw, 43vw" alt="フリルの縁の淡いピンクのカーディガンを着て、白い花を手にしたモデル" loading="lazy" decoding="async"></div><div class="product-info"><h3 class="product-name">Pearl Ribbon Cardigan</h3><span class="price">¥9,800</span></div></article>
+        <article class="product reveal d1"><div class="product-img"><img src="https://images.unsplash.com/photo-1484328256245-34b71758c30b?auto=format&fit=crop&w=480&h=640&q=70" srcset="https://images.unsplash.com/photo-1484328256245-34b71758c30b?auto=format&fit=crop&w=320&h=427&q=70 320w, https://images.unsplash.com/photo-1484328256245-34b71758c30b?auto=format&fit=crop&w=480&h=640&q=70 480w, https://images.unsplash.com/photo-1484328256245-34b71758c30b?auto=format&fit=crop&w=800&h=1067&q=70 800w" sizes="(min-width: 761px) 31vw, 43vw" alt="つやのあるピンクのミニスカートに、グレーのロングブーツと小さなバッグを合わせた着こなし" loading="lazy" decoding="async"></div><div class="product-info"><h3 class="product-name">Glossy Mini Skirt</h3><span class="price">¥7,200</span></div></article>
+        <article class="product reveal d2"><div class="product-img"><img src="https://images.unsplash.com/photo-1602595626514-792c65d9e1f4?auto=format&fit=crop&w=480&h=640&q=70" srcset="https://images.unsplash.com/photo-1602595626514-792c65d9e1f4?auto=format&fit=crop&w=320&h=427&q=70 320w, https://images.unsplash.com/photo-1602595626514-792c65d9e1f4?auto=format&fit=crop&w=480&h=640&q=70 480w, https://images.unsplash.com/photo-1602595626514-792c65d9e1f4?auto=format&fit=crop&w=800&h=1067&q=70 800w" sizes="(min-width: 761px) 23vw, 43vw" alt="透ける白いブラウスを着て、薄い布の上に手をついたモデル" loading="lazy" decoding="async"></div><div class="product-info"><h3 class="product-name">Cloud Sheer Blouse</h3><span class="price">¥8,400</span></div></article>
+        <article class="product reveal d3" id="slip-dress"><div class="product-img"><img src="https://images.unsplash.com/photo-1789110520279-49e8a3a6fb91?auto=format&fit=crop&crop=focalpoint&fp-x=.53&fp-y=.43&fp-z=1.2&w=480&h=640&q=70" srcset="https://images.unsplash.com/photo-1789110520279-49e8a3a6fb91?auto=format&fit=crop&crop=focalpoint&fp-x=.53&fp-y=.43&fp-z=1.2&w=320&h=427&q=70 320w, https://images.unsplash.com/photo-1789110520279-49e8a3a6fb91?auto=format&fit=crop&crop=focalpoint&fp-x=.53&fp-y=.43&fp-z=1.2&w=480&h=640&q=70 480w, https://images.unsplash.com/photo-1789110520279-49e8a3a6fb91?auto=format&fit=crop&crop=focalpoint&fp-x=.53&fp-y=.43&fp-z=1.2&w=800&h=1067&q=70 800w" sizes="(min-width: 761px) 31vw, 43vw" alt="細い肩ひものラベンダー色のドレスを、後ろから見たところ" loading="lazy" decoding="async"></div><div class="product-info"><h3 class="product-name">Lavender Slip Dress</h3><span class="price">¥12,800</span></div></article>
       </div>
     </section>
-    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Glow in your own light *</span><span>Cherry pink *</span><span>Lavender haze *</span><span>LUEUR SS2026 *</span><span>Glow in your own light *</span><span>Cherry pink *</span><span>Lavender haze *</span><span>LUEUR SS2026 *</span></div></div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Glow in your own light *</span><span>Cherry pink *</span><span>Lavender haze *</span><span>LUEUR SS 2026 *</span><span>Glow in your own light *</span><span>Cherry pink *</span><span>Lavender haze *</span><span>LUEUR SS 2026 *</span></div></div>
     <section class="section story" id="story">
-      <div class="story-photo reveal"><img src="https://picsum.photos/seed/lueur-story/720/900" alt="LUEUR story"></div>
+      <div class="story-photo reveal"><img src="https://images.unsplash.com/photo-1701615004837-40d8573b6652?auto=format&fit=crop&w=800&h=1000&q=75" srcset="https://images.unsplash.com/photo-1701615004837-40d8573b6652?auto=format&fit=crop&w=480&h=600&q=75 480w, https://images.unsplash.com/photo-1701615004837-40d8573b6652?auto=format&fit=crop&w=800&h=1000&q=75 800w, https://images.unsplash.com/photo-1701615004837-40d8573b6652?auto=format&fit=crop&w=1200&h=1500&q=75 1200w" sizes="(min-width: 761px) 42vw, 90vw" alt="胸もとをリボンで結ぶ、淡いピンクのフリルの服を着て横を向く女性" loading="lazy" decoding="async"></div>
       <div class="story-copy reveal d1">
         <p class="section-kicker">Brand Story</p>
-        <h2>かわいいは、<br>自分を選ぶ力。</h2>
-        <p>LUEURは、誰かに似合う服ではなく、今日の自分が光って見える服を選ぶためのブランドです。淡い色、繊細な透け感、少しだけ懐かしいシルエットを、日常で着られるバランスに整えています。</p>
-        <p>ひと目でときめくことと、長く大切にできること。その両方を叶えるために、肌映りのよい色、写真に残したくなるディテール、動いたときの軽さまで丁寧に設計します。</p>
+        <h2><span class="ph">かわいいは、</span><br><span class="ph">自分を選ぶ力。</span></h2>
+        <p class="story-text">LUEURは、誰かに<wbr>似合う<wbr>服ではなく、<span class="ph">今日の<wbr>自分が</span>光って<wbr>見える<wbr>服を<wbr>選ぶための<span class="ph">ブランドです。</span>淡い<wbr>色、繊細な<wbr>透け<wbr>感、<span class="ph">少しだけ</span>懐かしい<span class="ph">シルエットを、</span>日常で<span class="ph">着られる</span><span class="ph">バランスに</span>整えています。</p>
+        <p class="story-text">ひと目で<span class="ph">ときめくことと、</span>長く<wbr>大切に<span class="ph">できること。</span>その<wbr>両方を<span class="ph">叶えるために、</span><span class="ph">肌映りのよい<wbr>色、</span>写真に<wbr>残したくなる<span class="ph">ディテール、</span>動いたときの<span class="ph">軽さまで</span><span class="ph">丁寧に<wbr>設計します。</span></p>
       </div>
     </section>
     <section class="section" id="categories">
       <div class="section-head"><div><p class="section-kicker">Categories</p><h2>Choose your glow.</h2></div></div>
-      <div class="categories">
-        <a class="cat reveal" href="#"><img src="https://picsum.photos/seed/lueur-tops/800/1000" alt="TOPS"><span class="cat-label">Tops <b>+</b></span></a>
-        <a class="cat reveal d1" href="#"><img src="https://picsum.photos/seed/lueur-dresses/800/1000" alt="DRESSES"><span class="cat-label">Dresses <b>+</b></span></a>
-      </div>
+      <ul class="categories">
+        <li class="reveal"><a class="cat" href="#cardigan" style="--y: 30%"><img src="https://images.unsplash.com/photo-1693129499971-ae047f40ca70?auto=format&fit=crop&w=800&h=1000&q=75" srcset="https://images.unsplash.com/photo-1693129499971-ae047f40ca70?auto=format&fit=crop&w=480&h=600&q=75 480w, https://images.unsplash.com/photo-1693129499971-ae047f40ca70?auto=format&fit=crop&w=800&h=1000&q=75 800w, https://images.unsplash.com/photo-1693129499971-ae047f40ca70?auto=format&fit=crop&w=1200&h=1500&q=75 1200w" sizes="(min-width: 761px) 46vw, 90vw" alt="" loading="lazy" decoding="async"><span class="cat-label">Tops<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v13M2.5 9h13"/></svg></span></a></li>
+        <li class="reveal d1"><a class="cat" href="#slip-dress" style="--y: 0%"><img src="https://images.unsplash.com/photo-1559034750-cdab70a66b8e?auto=format&fit=crop&w=800&h=1000&q=75" srcset="https://images.unsplash.com/photo-1559034750-cdab70a66b8e?auto=format&fit=crop&w=480&h=600&q=75 480w, https://images.unsplash.com/photo-1559034750-cdab70a66b8e?auto=format&fit=crop&w=800&h=1000&q=75 800w, https://images.unsplash.com/photo-1559034750-cdab70a66b8e?auto=format&fit=crop&w=1200&h=1500&q=75 1200w" sizes="(min-width: 761px) 46vw, 90vw" alt="" loading="lazy" decoding="async"><span class="cat-label">Dresses<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v13M2.5 9h13"/></svg></span></a></li>
+      </ul>
     </section>
   </main>
   <footer>
     <div><p class="footer-logo">LUEUR</p><p>Glow in your own light<br>Design Study — design-apparel-trend<br>架空ブランド / Fictional brand</p></div>
-    <form class="newsletter"><input type="email" placeholder="メールアドレス" aria-label="メールアドレス"><button type="button">JOIN</button></form>
+    <!-- method="dialog" は、欄の中身をどこにも送らず、頁も読み直さない -->
+    <form class="newsletter" method="dialog">
+      <label for="email">メールアドレス</label>
+      <div class="newsletter-row"><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required><button class="button" type="submit">Join</button></div>
+      <p class="form-note" role="status"></p>
+    </form>
   </footer>
   <script>
-    window.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('gone'), 1400));
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
-    const io = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
-    }), { threshold: .1, rootMargin: '0px 0px -40px' });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+    // 頭の帯：少し下がったら地を敷く
+    const head = document.getElementById('head');
+    const shade = () => head.classList.toggle('scrolled', scrollY > 40);
+    addEventListener('scroll', shade, { passive: true });
+    shade();
+
+    // メニュー：行き先を選んだら閉じる。画面を横にして横並びの幅になったときも閉じる
+    const menu = document.getElementById('site-menu');
+    const shut = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+    menu.addEventListener('click', e => { if (e.target.closest('a')) shut(); });
+    matchMedia('(min-width: 761px)').addEventListener('change', shut);
+
+    // 現れる演出：一気に下まで飛んでも、通り過ぎたものは必ず出す（上の余白を大きく取る）
+    if (!calm.matches) {
+      document.documentElement.classList.add('js');
+      const io = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      }), { rootMargin: '99999px 0px -40px' });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    }
+
+    // 主ボタン：指やポインターのほうへ伸び、離すと戻る（戻り方は CSS の --wobble）
+    const jelly = document.querySelector('.jelly');
+    let grab = null, at = [0, 0];
+    const lean = (x, y) => {
+      at = [x, y];
+      jelly.style.setProperty('--px', x);
+      jelly.style.setProperty('--py', y);
+      jelly.style.setProperty('--pull', Math.hypot(x, y));
+      if (x || y) jelly.style.setProperty('--a', Math.atan2(y, x) + 'rad');
+    };
+    const soft = (v, max) => max * Math.tanh(v / max);
+    const letGo = () => { grab = null; jelly.classList.remove('held'); lean(0, 0); };
+    jelly.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      grab = [e.clientX, e.clientY];
+      if (!calm.matches) { jelly.classList.add('held'); lean(0, 4); }
+    });
+    jelly.addEventListener('pointermove', e => {
+      if (calm.matches || !(grab || e.pointerType === 'mouse')) return;
+      jelly.classList.add('held');
+      if (grab) return lean(soft(e.clientX - grab[0], 14), soft(e.clientY - grab[1] + 4, 8));
+      const box = jelly.getBoundingClientRect();
+      lean((e.clientX - box.left - box.width / 2 + at[0]) * .04, (e.clientY - box.top - box.height / 2 + at[1]) * .1);
+    });
+    for (const type of ['pointerup', 'pointercancel', 'pointerleave']) jelly.addEventListener(type, letGo);
+
+    // メール欄：架空の店なので、送らずにそのことを伝える
+    document.querySelector('.newsletter').addEventListener('submit', e => {
+      e.target.querySelector('.form-note').textContent = 'ありがとうございます。LUEURは架空のブランドのため、メールは届きません。';
+      e.target.reset();
+    });
   </script>
 </body>
 </html>

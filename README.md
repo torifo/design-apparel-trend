@@ -26,7 +26,7 @@ LUEUR is a fictional brand created for this design study. It is not a real brand
 - **Color**: Lavender mist × cherry blossom pink × champagne gold
 - **Typography**: Cormorant Garamond (display) × Nunito (body)
 - **Aesthetic**: Parisian petit brand meets K-beauty editorial magazine
-- **UX**: Soft easing, film-grain hero, ribbon-style product tags, immersive scroll
+- **UX**: Soft easing, film grain, a ribbon label on the arched window, a primary button that springs back like jelly
 
 ## Tech Stack
 
@@ -86,7 +86,7 @@ LUEURは、このデザイン研究のために作成した架空ブランドで
 - **カラー**: ラベンダー霞 × 桜ピンク × シャンパンゴールド
 - **フォント**: Cormorant Garamond（見出し）× Nunito（本文）
 - **世界観**: パリのプチブランド × K-beauty雑誌
-- **UX**: 甘いイージング、フィルム質感ヒーロー、リボン型商品タグ
+- **UX**: 甘いイージング、フィルム質感、丸い窓にまたがるリボンの札、ぷるんと戻る主ボタン
 
 ## 技術
 
